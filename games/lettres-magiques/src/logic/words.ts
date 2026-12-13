@@ -2,7 +2,7 @@ import { isBlocked } from '@kids/lexicon-fr';
 
 /** Placeholder French word list. To be replaced by a generated list in data/ (see GAME.md). */
 export const WORDS: readonly string[] = [
-  'ABEILLE', 'AMI', 'ANE', 'ANGE', 'ARAIGNÉE', 'ARBRE', 'AUTO', 'AVION', 'BAL', 'BALAI', 'BALEINE', 'BALLE',
+  'ABEILLE', 'AMI', 'ÂNE', 'ANGE', 'ARAIGNÉE', 'ARBRE', 'AUTO', 'AVION', 'BAL', 'BALAI', 'BALEINE', 'BALLE',
   'BALLON', 'BANANE', 'BARBIE', 'BAS', 'BATEAU', 'BÉBÉ', 'BISCUIT', 'BISOU', 'BLANC', 'BLEU', 'BLEUET', 'BLOC',
   'BOL', 'BONHOMME', 'BOUGIE', 'BRUN', 'BUS', 'CACA', 'CADEAU', 'CAMION', 'CANARD', 'CAROTTE', 'CASTOR',
   'CERISE', 'CHAMPIGNON', 'CHAT', 'CHÂTEAU', 'CHEVAL', 'CHIEN', 'CISEAUX', 'CITRON', 'CLÉ', 'CLOCHE', 'COCHON',
