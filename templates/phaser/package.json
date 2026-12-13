@@ -2,7 +2,7 @@
   "name": "@kids/__SLUG__",
   "private": true,
   "type": "module",
-  "kids": { "title": "__TITLE__", "status": "idée" },
+  "kids": { "title": "__TITLE__", "status": "idea" },
   "scripts": { "dev": "vite --host", "build": "vite build" },
   "dependencies": { "@kids/kit": "*", "phaser": "4.3.0" }
 }

@@ -1,4 +1,4 @@
-name: Vérifier et déployer
+name: Verify and deploy
 
 on:
   push:

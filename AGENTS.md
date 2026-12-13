@@ -1,96 +1,106 @@
 # AGENTS.md — kids-games
 
-Petits jeux web pour une enfant de 5 ans (maternelle, Québec), faits en « vibe coding » avec elle.
-Un repo, plusieurs jeux. Chaque jeu est indépendant, mais ils suivent tous les mêmes contraintes.
+Small web games for a 5-year-old (kindergarten, Québec), vibe-coded together with her.
+One repo, many games. Each game is independent, but they all follow the same constraints.
 
-Lis ce fichier en entier avant de coder. Si une demande contredit une règle ici, demande avant d'agir.
+Read this whole file before coding. If a request contradicts a rule here, ask before acting.
 
-## Règles produit (tous les jeux)
+## Language
 
-- **Elle ne sait pas lire.** Tout ce qu'elle doit comprendre passe aussi par la voix (`createSpeech` du kit).
-- **Cibles tactiles ≥ `MIN_TOUCH`** (136 px de conception ≈ 72 px CSS). `addButton` refuse plus petit.
-- **Pas d'échec punitif** : pas de « mauvaise réponse » rouge, pas de vies perdues, pas de chrono stressant.
-- **Portrait, téléphone d'abord.** Résolution de conception `DESIGN` = 720×1280, mise à l'échelle FIT.
-- **Hors ligne** : aucune requête réseau à l'exécution, aucun analytics, aucune pub, aucun compte.
-- **Français québécois**, voix `fr-CA`.
-- **Pas de style avant d'avoir joué avec elle.** Un nouveau jeu utilise la palette `NEUTRAL`.
-  Le style se décide ensuite dans `STYLE.md`, puis se code dans `src/style.ts`.
+- **All code is in English**: identifiers, comments, test names, commit messages, docs, script output.
+- **Every player-facing string goes through i18n** (`src/i18n.ts` + `t()`), never inline. French (`fr`) is
+  the default locale; English (`en`) is the second one. `?lang=en` switches locale.
+  Every key exists in both catalogs (enforced by the type `Record<keyof typeof fr, string>`).
+- Speech follows the locale: `createSpeech({ lang: i18n.speechLang })` (`fr-CA` / `en-CA`).
+- Content data that is itself French (word lists, letter frequencies) lives in `src/logic/` or `data/`,
+  not in i18n.
+- The human may talk to you in French or English. Answer in the language they use.
 
-## Stack (contrainte volontaire)
+## Product rules (every game)
 
-- **Phaser 4** (`phaser` 4.x) + TypeScript strict + Vite. Pas d'autre moteur, pas de framework UI.
-- Tests : Vitest (logique pure) + Playwright (test de fumée sur le build).
-- Déploiement : GitHub Pages via `.github/workflows/deploy.yml`.
-- **Aucune nouvelle dépendance sans demander.**
+- **She can't read.** Anything she must understand is also spoken (`createSpeech` from the kit).
+- **Touch targets ≥ `MIN_TOUCH`** (136 design px ≈ 72 CSS px). `addButton` throws below that.
+- **No punishing failure**: no red "wrong answer", no lost lives, no stressful timer.
+- **Portrait, phone first.** Design resolution `DESIGN` = 720×1280, scaled with FIT.
+- **Offline**: no network calls at runtime, no analytics, no ads, no accounts.
+- **No style before playing it with her.** A new game uses the `NEUTRAL` palette.
+  Style is decided in `STYLE.md` afterwards, then coded in `src/style.ts`.
 
-### Documentation Phaser 4
+## Stack (deliberate constraint)
 
-Phaser livre ses propres skills, à la bonne version, dans `node_modules/phaser/skills/<sujet>/SKILL.md`.
-Avant d'utiliser une API Phaser, lis le skill du sujet (`phaser4-core`, `scenes`, `input-keyboard-mouse-touch`,
+- **Phaser 4** (`phaser` 4.x) + strict TypeScript + Vite. No other engine, no UI framework.
+- Tests: Vitest (pure logic) + Playwright (smoke test on the build).
+- Deploy: GitHub Pages via `.github/workflows/deploy.yml`.
+- **No new dependency without asking.**
+
+### Phaser 4 docs
+
+Phaser ships its own version-matched skills in `node_modules/phaser/skills/<topic>/SKILL.md`.
+Before using a Phaser API, read the topic's skill (`phaser4-core`, `scenes`, `input-keyboard-mouse-touch`,
 `tweens`, `text-and-bitmaptext`, `audio-and-sound`, `loading-assets`, `scale-and-responsive`…).
-**N'utilise pas une API de Phaser 3 de mémoire** : vérifie dans `v3-to-v4-migration` en cas de doute.
+**Never use a Phaser 3 API from memory**: check `v3-to-v4-migration` when in doubt.
 
 ## Structure
 
 ```
-packages/kit/            # partagé : createKidsGame, DESIGN, MIN_TOUCH, addButton, createSpeech, NEUTRAL
-templates/phaser/        # gabarit copié par `npm run new`
+packages/kit/            # shared: createKidsGame, DESIGN, MIN_TOUCH, addButton, createSpeech, NEUTRAL, createI18n
+templates/phaser/        # template copied by `npm run new`
 games/<slug>/
-  GAME.md                # l'idée, la boucle, ce qu'on a appris en jouant (à jour !)
-  STYLE.md               # le style du jeu (vide au départ)
+  GAME.md                # the idea, the loop, what we learned playing (keep it current!)
+  STYLE.md               # the game's style (empty at first)
   index.html, vite.config.ts, package.json ("kids": { title, status })
-  src/main.ts            # createKidsGame({ scenes, background }) — rien d'autre
-  src/style.ts           # SEUL endroit avec des couleurs / polices
-  src/scenes/            # une scène Phaser par fichier ; clés dans scenes/keys.ts
-  src/logic/             # logique PURE (pas de Phaser, pas de DOM, pas de Math.random)
-  tests/                 # tests Vitest de src/logic/
+  src/main.ts            # createKidsGame({ scenes, background }) — nothing else
+  src/i18n.ts            # fr + en catalogs; the ONLY place with player-facing text
+  src/style.ts           # the ONLY place with colors / fonts
+  src/scenes/            # one Phaser scene per file; keys in scenes/keys.ts
+  src/logic/             # PURE logic (no Phaser, no DOM, no Math.random)
+  tests/                 # Vitest tests for src/logic/
 scripts/                 # new-game, dev, check-games, build-site, serve-dist
-e2e/smoke.spec.ts        # démarre chaque jeu construit, échoue sur toute erreur console
+e2e/smoke.spec.ts        # boots every built game, fails on any console error
 ```
 
-## Règles de code (vérifiées par le lint quand c'est possible)
+## Code rules (lint-enforced where possible)
 
-- `src/logic/` n'importe ni Phaser, ni le kit, ni les scènes ; pas de `window`/`document` ; le hasard
-  passe par un paramètre `rng`. → testable et déterministe.
-- Pas de couleur hexadécimale dans `src/scenes/` : utilise `STYLE` (lint).
-- 250 lignes max par fichier (lint). Une scène qui grossit se découpe en objets ou en logique.
-- La voix passe seulement par `createSpeech` (kit). Les boutons, par `addButton` (kit) ou un composant
-  du jeu qui respecte `MIN_TOUCH`.
-- Ne modifie pas `packages/kit` pour un seul jeu. Si plusieurs jeux en ont besoin, propose-le d'abord.
-- Ne touche pas aux autres jeux que celui demandé.
-- Pas de refactor non demandé, pas de code mort, pas de commentaires qui répètent le code.
+- `src/logic/` imports neither Phaser, nor the kit, nor scenes; no `window`/`document`; randomness comes
+  in through an `rng` parameter → testable and deterministic.
+- No hex colors in `src/scenes/` (lint): use `STYLE`.
+- No literal UI text in `addButton` labels or `this.add.text` (lint): use `t()`.
+- Max 250 lines per file (lint). A growing scene gets split into objects or logic.
+- Speech only through `createSpeech` (kit). Buttons through `addButton` (kit) or a game component that
+  respects `MIN_TOUCH`.
+- Don't change `packages/kit` for a single game. If several games need it, propose it first.
+- Don't touch games other than the one requested.
+- No unrequested refactors, no dead code, no comments that restate the code.
 
-## Principes de travail
+## Working principles
 
-Inspirés de pstack (Lauren Tan, licence MIT), adaptés à ce repo.
+Inspired by pstack (Lauren Tan, MIT license), adapted to this repo.
 
-- **Prouve que ça marche sur le vrai artefact.** « Ça compile » ne compte pas. Lance `npm run verify`,
-  regarde la capture `test-results/<slug>.png`, joue la boucle. Si un contrôle échoue, soupçonne d'abord
-  la façon de l'observer.
-- **Unités vérifiables.** Une petite étape → `npm run verify` vert → l'étape suivante. Jamais deux
-  changements non vérifiés empilés.
-- **Le plus petit diff qui règle le problème.** Retire avant d'ajouter. Pas d'abstraction pour un seul
-  usage, pas de garde « au cas où ».
-- **Logique pure, coquille mince.** Les règles du jeu vivent dans `src/logic/` (fonctions pures testées) ;
-  les scènes ne font qu'afficher et appeler.
-- **L'expérience d'abord.** Moins de choses, mieux faites. Tout ce qui ne sert pas la boucle principale
-  du jeu sort.
-- **Encode les leçons dans la structure.** Si on corrige l'agent deux fois pour la même chose, ajoute
-  une règle de lint, un test ou un script, pas un paragraphe de plus ici.
-- **Bug : reproduis d'abord.** Un test qui échoue avant le correctif.
+- **Prove it works on the real artifact.** "It compiles" doesn't count. Run `npm run verify`, look at
+  `test-results/<slug>.png`, play the loop. When a check fails, suspect the observation method first.
+- **Verifiable units.** One small step → `npm run verify` green → next step. Never stack two unverified
+  changes.
+- **Smallest diff that solves the problem.** Subtract before adding. No single-use abstractions, no
+  "just in case" guards.
+- **Pure logic, thin shell.** Game rules live in `src/logic/` (tested pure functions); scenes only
+  render and call.
+- **Experience first.** Fewer things, done better. Anything that doesn't serve the core loop goes.
+- **Encode lessons in structure.** If we correct the agent twice for the same thing, add a lint rule,
+  a test or a script, not another paragraph here.
+- **Bugs: reproduce first.** A failing test before the fix.
 
-### Prototype ou jeu
+### Prototype vs game
 
-Un jeu au statut `idée` ou `prototype` sert à **décider** quelque chose (« est-ce qu'elle aime ça ? »).
-Là, la vitesse prime : essaie plusieurs variantes, jette ce qui ne marche pas. Les règles produit et
-`npm run verify` restent obligatoires ; la finition, non.
-Dès qu'on garde l'idée (statut `joué avec elle`), on revient à la rigueur complète.
+A game with status `idea` or `prototype` exists to **decide** something ("does she like it?").
+Speed wins there: try variants, throw away what doesn't work. Product rules and `npm run verify` still
+apply; polish doesn't.
+Once we keep the idea (status `played-together`), full rigor applies.
 
 ## Workflow
 
-- Nouveau jeu : `npm run new -- <slug> "<Titre>"`, puis remplir `GAME.md` **avant** de coder.
-- Développer : `npm run dev -- <slug>` (ouvert sur le réseau local pour tester sur un téléphone).
-- **Avant de dire qu'une tâche est finie : `npm run verify` doit passer.**
-  (structure → lint → typecheck → tests → build → test de fumée Playwright).
-- Logique nouvelle = test nouveau dans `tests/`.
-- Après une séance de jeu avec elle, ajoute ce qu'on a appris dans `GAME.md`.
+- New game: `npm run new -- <slug> "<Title>"`, then fill in `GAME.md` **before** coding.
+- Develop: `npm run dev -- <slug>` (exposed on the local network to test on a phone).
+- **Before saying a task is done: `npm run verify` must pass**
+  (structure → lint → typecheck → tests → build → Playwright smoke test).
+- New logic = new test in `tests/`.
+- After a play session with her, add what we learned to `GAME.md`.

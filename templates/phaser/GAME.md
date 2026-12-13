@@ -1,17 +1,17 @@
 # __TITLE__
 
-Statut : idée  <!-- idée | prototype | joué avec elle | fini -->
+Status: idea  <!-- idea | prototype | played-together | done -->
 
-## L'idée en une phrase
+## The idea in one sentence
 
-À écrire.
+TODO
 
-## Boucle de jeu
+## Game loop
 
-1. L'enfant voit…
-2. Elle touche…
-3. Le jeu répond…
+1. She sees…
+2. She taps…
+3. The game answers…
 
-## Ce qu'on a appris en jouant
+## What we learned playing
 
 - (date) …

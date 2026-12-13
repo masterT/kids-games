@@ -4,7 +4,7 @@ import { suggestTiles } from '../src/logic/suggest';
 import { continuations, isWord } from '../src/logic/words';
 
 describe('suggestTiles', () => {
-  it('donne toujours 8 lettres uniques', () => {
+  it('always returns 8 unique letters', () => {
     for (let seed = 0; seed < 200; seed++) {
       const tiles = suggestTiles(['C', 'H'], { count: 8, rng: seededRng(seed) });
       expect(tiles).toHaveLength(8);
@@ -12,13 +12,13 @@ describe('suggestTiles', () => {
     }
   });
 
-  it('est déterministe avec le même rng', () => {
+  it('is deterministic with the same rng', () => {
     const a = suggestTiles(['L'], { count: 8, rng: seededRng(42) });
     const b = suggestTiles(['L'], { count: 8, rng: seededRng(42) });
     expect(a).toEqual(b);
   });
 
-  it('propose la lettre qui mène vers un vrai mot', () => {
+  it('offers the letter that leads to a real word', () => {
     for (let seed = 0; seed < 50; seed++) {
       expect(suggestTiles(['L', 'U'], { count: 8, rng: seededRng(seed) })).toContain('N');
     }
@@ -26,13 +26,13 @@ describe('suggestTiles', () => {
 });
 
 describe('words', () => {
-  it('reconnaît un vrai mot', () => {
+  it('recognizes a real word', () => {
     expect(isWord(['L', 'U', 'N', 'E'])).toBe(true);
     expect(isWord(['L', 'U', 'X', 'E', 'Q'])).toBe(false);
     expect(isWord(['A'])).toBe(false);
   });
 
-  it('trouve les continuations', () => {
+  it('finds continuations', () => {
     expect(continuations(['C', 'H'])).toEqual(expect.arrayContaining(['A', 'I']));
   });
 });

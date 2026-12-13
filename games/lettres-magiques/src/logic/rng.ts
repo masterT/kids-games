@@ -1,6 +1,6 @@
 export type Rng = () => number;
 
-/** Générateur déterministe (mulberry32), pour les tests et les replays. */
+/** Deterministic generator (mulberry32) for tests and replays. */
 export function seededRng(seed: number): Rng {
   let a = seed >>> 0;
   return () => {

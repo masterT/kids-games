@@ -1,4 +1,4 @@
-// Petit serveur statique pour les tests de fumée (dist/).
+// Tiny static server for smoke tests (dist/).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';

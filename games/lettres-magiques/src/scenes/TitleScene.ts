@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addButton, DESIGN } from '@kids/kit';
+import { t } from '../i18n';
 import { STYLE } from '../style';
 import { SCENES } from './keys';
 
@@ -11,7 +12,7 @@ export class TitleScene extends Phaser.Scene {
   create(): void {
     const cx = DESIGN.width / 2;
     this.add
-      .text(cx, 420, 'Mes lettres magiques', {
+      .text(cx, 420, t('title'), {
         fontFamily: STYLE.fontFamily,
         fontSize: '72px',
         color: STYLE.text,
@@ -20,7 +21,7 @@ export class TitleScene extends Phaser.Scene {
         wordWrap: { width: DESIGN.width - 120 },
       })
       .setOrigin(0.5);
-    addButton(this, cx, 960, 'Jouer', () => this.scene.start(SCENES.play), {
+    addButton(this, cx, 960, t('play'), () => this.scene.start(SCENES.play), {
       width: 480,
       height: 160,
       fontSize: 64,

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addButton, createSpeech, DESIGN, type Speech } from '@kids/kit';
+import { i18n, t } from '../i18n';
 import { STYLE } from '../style';
 import { suggestTiles } from '../logic/suggest';
 import { isWord } from '../logic/words';
@@ -21,7 +22,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.speech = createSpeech();
+    this.speech = createSpeech({ lang: i18n.speechLang });
     this.letters = [];
     const cx = DESIGN.width / 2;
     const font = { fontFamily: STYLE.fontFamily, color: STYLE.text, fontStyle: 'bold' };
@@ -29,22 +30,22 @@ export class PlayScene extends Phaser.Scene {
     this.wordText = this.add
       .text(cx, 280, '', { ...font, fontSize: '120px', align: 'center', wordWrap: { width: DESIGN.width - 80 } })
       .setOrigin(0.5);
-    this.foundText = this.add.text(cx, 700, 'Un vrai mot!', { ...font, fontSize: '56px' }).setOrigin(0.5);
+    this.foundText = this.add.text(cx, 700, t('realWord'), { ...font, fontSize: '56px' }).setOrigin(0.5);
 
-    addButton(this, 250, 520, 'Écoute', () => this.readWord(), {
+    addButton(this, 250, 520, t('listen'), () => this.readWord(), {
       width: 380,
       height: 150,
       fontSize: 60,
       variant: 'primary',
       palette: STYLE,
     });
-    addButton(this, 570, 520, 'Effacer', () => this.setLetters(this.letters.slice(0, -1)), {
+    addButton(this, 570, 520, t('erase'), () => this.setLetters(this.letters.slice(0, -1)), {
       width: 220,
       height: 150,
       fontSize: 40,
       palette: STYLE,
     });
-    addButton(this, cx, 1190, 'Autres lettres', () => this.renderTiles(), {
+    addButton(this, cx, 1190, t('moreLetters'), () => this.renderTiles(), {
       width: 660,
       fontSize: 44,
       palette: STYLE,
@@ -54,7 +55,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   private readWord(): void {
-    this.speech.sayText(this.letters.length > 0 ? this.letters.join('') : 'Choisis une lettre');
+    this.speech.sayText(this.letters.length > 0 ? this.letters.join('') : t('pickALetter'));
   }
 
   private pick(letter: string): void {

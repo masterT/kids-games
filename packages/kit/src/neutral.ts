@@ -1,4 +1,4 @@
-/** Palette neutre (gris) : point de départ de chaque jeu avant d'avoir un style. */
+/** Neutral grey palette: every game starts here until it has a style. */
 export interface Palette {
   background: string;
   surface: string;

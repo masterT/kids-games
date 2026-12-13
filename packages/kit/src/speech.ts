@@ -1,20 +1,20 @@
 export interface SpeechOptions {
   lang?: string;
   rate?: number;
-  /** Injection pour les tests ; par défaut window.speechSynthesis. */
+  /** Injected in tests; defaults to window.speechSynthesis. */
   synth?: Pick<SpeechSynthesis, 'speak' | 'cancel'> | undefined;
   makeUtterance?: (text: string) => SpeechSynthesisUtterance;
 }
 
 export interface Speech {
-  /** Nomme une lettre (« bé » pour B). */
+  /** Says a letter's name ("bé" for B in French). */
   sayLetter(letter: string): void;
-  /** Lit un texte, même un mot inventé. */
+  /** Reads any text, made-up words included. */
   sayText(text: string): void;
   isAvailable(): boolean;
 }
 
-/** SEUL point d'accès à la synthèse vocale du navigateur. */
+/** The ONLY access point to the browser's speech synthesis. */
 export function createSpeech(options: SpeechOptions = {}): Speech {
   const lang = options.lang ?? 'fr-CA';
   const rate = options.rate ?? 0.85;

@@ -1,14 +1,14 @@
 # Style — Mes lettres magiques
 
-Pas encore défini : le jeu utilise la palette neutre du kit (`NEUTRAL`).
-On remplit ce fichier **après** avoir joué avec elle, puis on traduit chaque décision dans `src/style.ts`.
+Not defined yet: the game uses the kit's neutral palette (`NEUTRAL`).
+Fill this in **after** playing it together, then translate each decision into `src/style.ts`.
 
-## Ambiance
+## Mood
 
-## Couleurs
+## Colors
 
-## Typo
+## Typography
 
-## Sons et voix
+## Sounds and voice
 
-## Personnages et images
+## Characters and pictures

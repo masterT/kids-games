@@ -6,3 +6,5 @@ export { addButton, toColor } from './button';
 export type { ButtonOptions } from './button';
 export { NEUTRAL } from './neutral';
 export type { Palette } from './neutral';
+export { createI18n, resolveLocale, DEFAULT_LOCALE, LOCALES } from './i18n';
+export type { Catalogs, I18n, Locale, Messages } from './i18n';

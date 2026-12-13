@@ -12,10 +12,10 @@ export interface SuggestOptions {
 }
 
 /**
- * Choisit les tuiles à afficher :
- * 1. jusqu'à 2 lettres qui continuent un vrai mot,
- * 2. des lettres probables (heuristique voyelle/consonne, à remplacer par des n-grammes),
- * 3. le reste au hasard.
+ * Picks the tiles to show:
+ * 1. up to 2 letters that continue a real word,
+ * 2. likely letters (vowel/consonant heuristic, to be replaced by n-grams),
+ * 3. the rest at random.
  */
 export function suggestTiles(letters: readonly string[], { count, rng, words = WORDS }: SuggestOptions): string[] {
   const out: string[] = [];

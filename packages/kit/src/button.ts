@@ -10,7 +10,7 @@ export interface ButtonOptions {
   palette: Palette;
 }
 
-/** Bouton tactile de base. Refuse les tailles sous MIN_TOUCH. */
+/** Basic touch button. Throws below MIN_TOUCH. */
 export function addButton(
   scene: Phaser.Scene,
   x: number,
@@ -20,7 +20,7 @@ export function addButton(
   { width = 320, height = MIN_TOUCH, fontSize = 48, variant = 'surface', palette }: ButtonOptions,
 ): Phaser.GameObjects.Container {
   if (width < MIN_TOUCH || height < MIN_TOUCH) {
-    throw new Error(`Bouton « ${label} » trop petit : minimum ${MIN_TOUCH}px.`);
+    throw new Error(`Button "${label}" is too small: minimum is ${MIN_TOUCH}px.`);
   }
   const fill = variant === 'primary' ? palette.primary : palette.surface;
   const ink = variant === 'primary' ? palette.primaryText : palette.text;

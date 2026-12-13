@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addButton, createSpeech, DESIGN } from '@kids/kit';
+import { i18n, t } from '../i18n';
 import { STYLE } from '../style';
 import { countTaps } from '../logic/taps';
 import { SCENES } from './keys';
@@ -12,7 +13,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create(): void {
-    const speech = createSpeech();
+    const speech = createSpeech({ lang: i18n.speechLang });
     const cx = DESIGN.width / 2;
     const label = this.add
       .text(cx, 400, '0', { fontFamily: STYLE.fontFamily, fontSize: '160px', color: STYLE.text })
@@ -21,7 +22,7 @@ export class PlayScene extends Phaser.Scene {
       this,
       cx,
       800,
-      'Touche-moi',
+      t('tapMe'),
       () => {
         this.taps = countTaps(this.taps);
         label.setText(String(this.taps));

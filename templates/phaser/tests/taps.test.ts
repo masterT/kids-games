@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { countTaps } from '../src/logic/taps';
 
-it('compte les touches', () => {
+it('counts taps', () => {
   expect(countTaps(0)).toBe(1);
 });

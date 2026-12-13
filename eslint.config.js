@@ -14,26 +14,36 @@ export default tseslint.config(
     },
   },
   {
-    // La logique de jeu est pure : pas de moteur, pas de DOM, pas de hasard caché.
+    // Game logic is pure: no engine, no DOM, no hidden randomness.
     files: ['games/*/src/logic/**/*.ts', 'templates/*/src/logic/**/*.ts'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [
-        { group: ['phaser', 'phaser/*'], message: 'src/logic/ est pur : pas de Phaser ici.' },
-        { group: ['@kids/kit', '@kids/kit/*'], message: 'src/logic/ est pur : pas de kit ici.' },
-        { group: ['../scenes/*', '../*'], message: 'src/logic/ ne dépend que de lui-même.' },
+        { group: ['phaser', 'phaser/*'], message: 'src/logic/ is pure: no Phaser here.' },
+        { group: ['@kids/kit', '@kids/kit/*'], message: 'src/logic/ is pure: no kit here.' },
+        { group: ['../scenes/*', '../*'], message: 'src/logic/ only depends on itself.' },
       ] }],
       'no-restricted-globals': ['error', 'window', 'document', 'localStorage', 'speechSynthesis'],
-      'no-restricted-properties': ['error', { object: 'Math', property: 'random', message: 'Passe un rng en paramètre (testable).' }],
+      'no-restricted-properties': ['error', { object: 'Math', property: 'random', message: 'Pass an rng parameter instead (testable).' }],
     },
   },
   {
-    // Pas de couleurs en dur dans les scènes : elles viennent de src/style.ts.
+    // No hard-coded colors or UI text in scenes: use src/style.ts and src/i18n.ts.
     files: ['games/*/src/scenes/**/*.ts', 'templates/*/src/scenes/**/*.ts'],
     rules: {
-      'no-restricted-syntax': ['error', {
-        selector: 'Literal[value=/^#[0-9a-fA-F]{3,8}$/]',
-        message: 'Couleur en dur : ajoute-la à src/style.ts.',
-      }],
+      'no-restricted-syntax': ['error',
+        {
+          selector: 'Literal[value=/^#[0-9a-fA-F]{3,8}$/]',
+          message: 'Hard-coded color: add it to src/style.ts.',
+        },
+        {
+          selector: "CallExpression[callee.name='addButton'] > Literal.arguments:nth-child(4)[value=/[A-Za-z\\u00C0-\\u00FF]/]",
+          message: 'Hard-coded UI text: add it to src/i18n.ts and use t().',
+        },
+        {
+          selector: "CallExpression[callee.property.name='text'][callee.object.property.name='add'] > Literal.arguments:nth-child(3)[value=/[A-Za-z\\u00C0-\\u00FF]/]",
+          message: 'Hard-coded UI text: add it to src/i18n.ts and use t().',
+        },
+      ],
     },
   },
   {

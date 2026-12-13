@@ -9,7 +9,7 @@ function fakeSynth() {
 }
 
 describe('createSpeech', () => {
-  it('lit en fr-CA, en minuscules, en annulant la phrase précédente', () => {
+  it('speaks fr-CA, lowercased, cancelling the previous utterance', () => {
     const f = fakeSynth();
     const speech = createSpeech({ synth: f.synth, makeUtterance: f.makeUtterance });
     speech.sayText('LUNE');
@@ -17,13 +17,13 @@ describe('createSpeech', () => {
     expect(f.spoken).toEqual([{ text: 'lune', lang: 'fr-CA', rate: 0.85 }]);
   });
 
-  it('ignore le texte vide', () => {
+  it('ignores empty text', () => {
     const f = fakeSynth();
     createSpeech({ synth: f.synth, makeUtterance: f.makeUtterance }).sayText('  ');
     expect(f.spoken).toHaveLength(0);
   });
 
-  it("n'explose pas sans synthèse vocale", () => {
+  it('does not throw without speech synthesis', () => {
     const speech = createSpeech({ synth: undefined });
     expect(() => speech.sayLetter('A')).not.toThrow();
   });

@@ -1,4 +1,5 @@
-// Construit chaque jeu dans dist/<slug>/ et une page d'accueil dist/index.html.
+// Builds each game into dist/<slug>/ plus a home page at dist/index.html.
+// The home page is UI, so its text is French (default locale).
 import { rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from 'vite';
@@ -33,4 +34,4 @@ writeFileSync(
 </html>
 `,
 );
-console.log(`Site : dist/ (${games.length} jeu(x))`);
+console.log(`Site: dist/ (${games.length} game(s))`);

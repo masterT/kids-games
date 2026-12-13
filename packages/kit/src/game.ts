@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
 
-/** Résolution de conception, en portrait. Phaser la met à l'échelle (FIT) sur l'écran. */
+/** Portrait design resolution. Phaser scales it to the screen (FIT). */
 export const DESIGN = { width: 720, height: 1280 } as const;
 
-/** Taille tactile minimale pour un enfant, en pixels de conception (≈ 72 px CSS sur un téléphone). */
+/** Minimum touch target for a child, in design pixels (≈ 72 CSS px on a phone). */
 export const MIN_TOUCH = 136;
 
 export interface KidsGameOptions {
