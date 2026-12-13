@@ -26,6 +26,25 @@ Read this whole file before coding. If a request contradicts a rule here, ask be
 - **No style before playing it with her.** A new game uses the `NEUTRAL` palette.
   Style is decided in `STYLE.md` afterwards, then coded in `src/style.ts`.
 
+## Child-safe content
+
+The player is 5. Everything a game says, shows, suggests or celebrates must be safe for her.
+
+- **Allowed and welcome**: everyday words, body parts with their real names (`PÉNIS`, `VULVE`, `FESSES`),
+  toilet words (`CACA`, `PIPI`, `PROUT`). They are part of learning and kids love them.
+- **Blocked**: swears (Québec "sacres"), insults, slurs, vulgar words, sexual words, violent words.
+  The single source of truth is `packages/lexicon-fr` (`isBlocked`, `categoryOf`). Add words there,
+  never in a game. Matching ignores case and accents.
+- A blocked word is **never** suggested as a tile, recognized, celebrated or pictured. If the child types
+  one anyway, it is **spelled letter by letter**, not read as a word. No scolding, no special reaction.
+- Free typing stays free: we never stop her from typing letters.
+- Every game that uses words has a test asserting its word list and pictures contain no blocked word.
+- **Pictures** come only from OpenMoji (CC BY-SA 4.0): map words to codes in
+  `src/logic/pictures.json`, run `npm run pictures` to vendor the SVGs into `public/pictures/`, and show
+  the credit line (`credits` i18n key) on the title screen. No other image source without asking.
+- **Never** generate, download or invent pictures, sounds or words at runtime.
+- When unsure whether a word or picture is OK, leave it out and ask the human.
+
 ## Stack (deliberate constraint)
 
 - **Phaser 4** (`phaser` 4.x) + strict TypeScript + Vite. No other engine, no UI framework.
@@ -44,6 +63,7 @@ Before using a Phaser API, read the topic's skill (`phaser4-core`, `scenes`, `in
 
 ```
 packages/kit/            # shared: createKidsGame, DESIGN, MIN_TOUCH, addButton, createSpeech, NEUTRAL, createI18n
+packages/lexicon-fr/     # shared French word data: normalize, isBlocked (child safety). Pure: importable from src/logic/
 templates/phaser/        # template copied by `npm run new`
 games/<slug>/
   GAME.md                # the idea, the loop, what we learned playing (keep it current!)
@@ -55,7 +75,7 @@ games/<slug>/
   src/scenes/            # one Phaser scene per file; keys in scenes/keys.ts
   src/logic/             # PURE logic (no Phaser, no DOM, no Math.random)
   tests/                 # Vitest tests for src/logic/
-scripts/                 # new-game, dev, check-games, build-site, serve-dist
+scripts/                 # new-game, dev, check-games, build-site, serve-dist, pictures
 e2e/smoke.spec.ts        # boots every built game, fails on any console error
 ```
 
@@ -103,4 +123,5 @@ Once we keep the idea (status `played-together`), full rigor applies.
 - **Before saying a task is done: `npm run verify` must pass**
   (structure → lint → typecheck → tests → build → Playwright smoke test).
 - New logic = new test in `tests/`.
+- Debug/e2e hook: with `?debug` in the URL, the Phaser game is exposed as `window.kidsGame`.
 - After a play session with her, add what we learned to `GAME.md`.

@@ -2,8 +2,11 @@ import Phaser from 'phaser';
 import { addButton, createSpeech, DESIGN, type Speech } from '@kids/kit';
 import { i18n, t } from '../i18n';
 import { STYLE } from '../style';
+import { allPictureCodes, pictureFor } from '../logic/pictures';
+import { readAloud } from '../logic/speech';
 import { suggestTiles } from '../logic/suggest';
 import { isWord } from '../logic/words';
+import { PICTURE_SIZE, pictureKey, showCelebration } from './celebration';
 import { SCENES } from './keys';
 
 const TILE = 150;
@@ -14,11 +17,16 @@ export class PlayScene extends Phaser.Scene {
   private letters: string[] = [];
   private tiles: Phaser.GameObjects.Container[] = [];
   private wordText!: Phaser.GameObjects.Text;
-  private foundText!: Phaser.GameObjects.Text;
   private speech!: Speech;
 
   constructor() {
     super(SCENES.play);
+  }
+
+  preload(): void {
+    for (const code of allPictureCodes()) {
+      this.load.svg(pictureKey(code), `pictures/${code}.svg`, { width: PICTURE_SIZE, height: PICTURE_SIZE });
+    }
   }
 
   create(): void {
@@ -30,7 +38,6 @@ export class PlayScene extends Phaser.Scene {
     this.wordText = this.add
       .text(cx, 280, '', { ...font, fontSize: '120px', align: 'center', wordWrap: { width: DESIGN.width - 80 } })
       .setOrigin(0.5);
-    this.foundText = this.add.text(cx, 700, t('realWord'), { ...font, fontSize: '56px' }).setOrigin(0.5);
 
     addButton(this, 250, 520, t('listen'), () => this.readWord(), {
       width: 380,
@@ -55,18 +62,23 @@ export class PlayScene extends Phaser.Scene {
   }
 
   private readWord(): void {
-    this.speech.sayText(this.letters.length > 0 ? this.letters.join('') : t('pickALetter'));
+    this.speech.sayText(this.letters.length > 0 ? readAloud(this.letters).text : t('pickALetter'));
   }
 
   private pick(letter: string): void {
-    this.speech.sayLetter(letter);
-    this.setLetters([...this.letters, letter]);
+    const letters = [...this.letters, letter];
+    this.setLetters(letters);
+    if (isWord(letters)) {
+      this.speech.sayText(letters.join(''));
+      showCelebration(this, letters.join(''), pictureFor(letters));
+    } else {
+      this.speech.sayLetter(letter);
+    }
   }
 
   private setLetters(letters: string[]): void {
     this.letters = letters;
     this.wordText.setText(letters.length > 0 ? letters.join('') : '…');
-    this.foundText.setVisible(isWord(letters));
     this.renderTiles();
   }
 

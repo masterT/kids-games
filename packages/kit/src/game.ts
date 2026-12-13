@@ -12,8 +12,15 @@ export interface KidsGameOptions {
   parent?: string;
 }
 
+declare global {
+  interface Window {
+    /** Set only with `?debug`, so tests and devtools can drive the game. */
+    kidsGame?: Phaser.Game;
+  }
+}
+
 export function createKidsGame({ scenes, background, parent = 'game' }: KidsGameOptions): Phaser.Game {
-  return new Phaser.Game({
+  const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent,
     backgroundColor: background,
@@ -24,4 +31,6 @@ export function createKidsGame({ scenes, background, parent = 'game' }: KidsGame
     disableContextMenu: true,
     scene: scenes,
   });
+  if (new URLSearchParams(window.location.search).has('debug')) window.kidsGame = game;
+  return game;
 }

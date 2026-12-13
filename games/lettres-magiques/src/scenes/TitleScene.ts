@@ -28,5 +28,8 @@ export class TitleScene extends Phaser.Scene {
       variant: 'primary',
       palette: STYLE,
     });
+    this.add
+      .text(cx, DESIGN.height - 60, t('credits'), { fontFamily: STYLE.fontFamily, fontSize: '24px', color: STYLE.textMuted })
+      .setOrigin(0.5);
   }
 }

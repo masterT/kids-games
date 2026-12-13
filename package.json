@@ -2,7 +2,10 @@
   "name": "kids-games",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "games/*"],
+  "workspaces": [
+    "packages/*",
+    "games/*"
+  ],
   "scripts": {
     "new": "node scripts/new-game.mjs",
     "dev": "node scripts/dev.mjs",
@@ -12,6 +15,7 @@
     "test": "vitest run",
     "build": "node scripts/build-site.mjs",
     "smoke": "playwright test",
+    "pictures": "node scripts/pictures.mjs",
     "verify": "npm run check && npm run lint && npm run typecheck && npm test && npm run build && npm run smoke"
   },
   "devDependencies": {
@@ -19,10 +23,13 @@
     "@playwright/test": "1.66.0",
     "@types/node": "^24.0.0",
     "eslint": "^10.17.0",
+    "openmoji": "^17.0.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

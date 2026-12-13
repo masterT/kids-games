@@ -8,6 +8,7 @@ const fr = {
   moreLetters: 'Autres lettres',
   realWord: 'Un vrai mot!',
   pickALetter: 'Choisis une lettre',
+  credits: 'Images : OpenMoji (CC BY-SA 4.0)',
 };
 
 const en: Record<keyof typeof fr, string> = {
@@ -18,6 +19,7 @@ const en: Record<keyof typeof fr, string> = {
   moreLetters: 'More letters',
   realWord: 'A real word!',
   pickALetter: 'Pick a letter',
+  credits: 'Pictures: OpenMoji (CC BY-SA 4.0)',
 };
 
 export const i18n = createI18n({ fr, en }, resolveLocale(window.location.search));
