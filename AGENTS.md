@@ -42,7 +42,9 @@ The player is 5. Everything a game says, shows, suggests or celebrates must be s
 - **Pictures** come only from OpenMoji (CC BY-SA 4.0): map words to codes in
   `src/logic/pictures.json`, run `npm run pictures` to vendor the SVGs into `public/pictures/`, and show
   the credit line (`credits` i18n key) on the title screen. No other image source without asking.
-- **Never** generate, download or invent pictures, sounds or words at runtime.
+- **Never** generate, download or invent pictures, sounds or words at runtime. Content drafted by an LLM
+  at dev time (e.g. definitions) is reviewed by a parent before it is committed.
+- **No real children's names or personal data in the repo or the site.** It is public.
 - When unsure whether a word or picture is OK, leave it out and ask the human.
 
 ## Stack (deliberate constraint)
@@ -67,6 +69,7 @@ packages/lexicon-fr/     # shared French word data: normalize, isBlocked (child 
 templates/phaser/        # template copied by `npm run new`
 games/<slug>/
   GAME.md                # the idea, the loop, what we learned playing (keep it current!)
+  IDEAS.md               # backlog of ideas for this game (see "Ideas backlog")
   STYLE.md               # the game's style (empty at first)
   index.html, vite.config.ts, package.json ("kids": { title, status })
   src/main.ts            # createKidsGame({ scenes, background }) — nothing else
@@ -115,6 +118,20 @@ A game with status `idea` or `prototype` exists to **decide** something ("does s
 Speed wins there: try variants, throw away what doesn't work. Product rules and `npm run verify` still
 apply; polish doesn't.
 Once we keep the idea (status `played-together`), full rigor applies.
+
+## Ideas backlog
+
+Ideas are tracked in the repo so any agent session can pick them up.
+
+- `IDEAS.md` (root): ideas for **new games**. `games/<slug>/IDEAS.md`: ideas for that game.
+- Each idea is a `## Title` with a `Status:` line (`idea` | `next` | `in-progress` | `done YYYY-MM-DD` |
+  `dropped`), then why and constraints. `npm run check` validates the status lines.
+- When starting work on a game, read its `IDEAS.md`.
+- When the human mentions a new idea, add it to the right `IDEAS.md` (don't start building unless asked).
+- When finishing a task, suggest **one or two** next ideas from the backlog (prefer `next`), in one line each.
+- When an idea ships, set `Status: done <date>`; keep it in the file as history.
+- Ideas involving real people (classmates, family): **never commit real names or personal data**; the repo
+  and the site are public. Such data stays on the device (see the idea's notes).
 
 ## Workflow
 

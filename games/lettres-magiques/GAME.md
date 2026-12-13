@@ -19,12 +19,6 @@ She writes any letters she wants, the game reads them back, and celebrates when 
 - About half likely letters (today a vowel/consonant heuristic; later French bigrams/trigrams).
 - The rest at random.
 
-## Next
-
-- Bigger word list generated into `data/` (Manulex extract).
-- Free pictures (OpenMoji, CC BY-SA 4.0) for recognized words, with a credits screen.
-- Letter sounds ("mmm"): record our own voices.
-
 ## What we learned playing
 
 - (date) …
