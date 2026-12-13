@@ -29,9 +29,12 @@ Read this whole file before coding. If a request contradicts a rule here, ask be
 ## Child-safe content
 
 The player is 5. Everything a game says, shows, suggests or celebrates must be safe for her.
+The policy and its sources are in `docs/child-safety.md`. It is **locked**: don't change categories or
+behavior without the human's explicit approval.
 
 - **Allowed and welcome**: everyday words, body parts with their real names (`PÉNIS`, `VULVE`, `FESSES`),
-  toilet words (`CACA`, `PIPI`, `PROUT`). They are part of learning and kids love them.
+  toilet words (`CACA`, `PIPI`, `PROUT`). Treat them **exactly like any other word**: same celebration,
+  no special emphasis, no picture with a double meaning (e.g. no peach for FESSES).
 - **Blocked**: swears (Québec "sacres"), insults, slurs, vulgar words, sexual words, violent words.
   The single source of truth is `packages/lexicon-fr` (`isBlocked`, `categoryOf`). Add words there,
   never in a game. Matching ignores case and accents.

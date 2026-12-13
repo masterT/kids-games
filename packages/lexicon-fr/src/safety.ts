@@ -1,7 +1,7 @@
 import { normalize } from './normalize';
 
 /**
- * Child-safety categories for French words.
+ * Child-safety categories for French words. Policy and sources: docs/child-safety.md (locked).
  * Body and toilet words are part of learning and stay allowed.
  * Everything else here is blocked: never suggested, never celebrated, never pictured,
  * and spelled letter by letter instead of read as a word.

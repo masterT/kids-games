@@ -32,8 +32,9 @@ Status: idea
 Tapping M says "mmm" instead of "èm". Speech synthesis can't do it reliably: record our own voices (her voice too!).
 
 ## Allow the "vulgar" category?
-Status: idea
-Open decision: words like CUL or CHIER are blocked today with insults and swears. Decide with her parents.
+Status: done 2026-12-13
+Decided with research (docs/child-safety.md): vulgar words stay blocked but neutral (no reward, no scolding).
+Body parts with real names and toilet words are recognized like any other word.
 
 ## More pictures
 Status: idea

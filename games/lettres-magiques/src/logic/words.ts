@@ -5,6 +5,8 @@ export const WORDS: readonly string[] = [
   'AMI', 'BAL', 'BÉBÉ', 'BOL', 'CACA', 'CHAT', 'CHIEN', 'DODO', 'ÉTÉ', 'FÉE', 'FIL', 'JUS', 'LAIT', 'LAPIN', 'LIT',
   'LOUP', 'LUNE', 'MAMAN', 'MER', 'MOTO', 'NEZ', 'NID', 'OS', 'PAPA', 'PIE', 'POMME', 'RAT', 'RIZ', 'ROI',
   'SEL', 'SOL', 'SOLEIL', 'TOI', 'TOMATE', 'VACHE', 'VÉLO', 'ZOO',
+  // Body and toilet words: allowed, treated like any other word (docs/child-safety.md).
+  'FESSES', 'NOMBRIL', 'PÉNIS', 'PET', 'PIPI', 'PROUT', 'SEINS', 'VULVE',
 ];
 
 export function isWord(letters: readonly string[], words: readonly string[] = WORDS): boolean {

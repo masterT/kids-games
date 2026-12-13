@@ -19,6 +19,13 @@ describe('child safety', () => {
     expect(pictureFor(['C', 'O', 'N'])).toBeUndefined();
   });
 
+  it('treats body and toilet words like any other word', () => {
+    for (const word of ['PÉNIS', 'VULVE', 'FESSES', 'PIPI', 'PROUT']) {
+      expect(isWord([...word])).toBe(true);
+      expect(readAloud([...word])).toEqual({ kind: 'word', text: word });
+    }
+  });
+
   it('spells a blocked word instead of reading it', () => {
     expect(readAloud(['C', 'O', 'N'])).toEqual({ kind: 'spelled', text: 'C O N' });
     expect(readAloud(['C', 'A', 'C', 'A'])).toEqual({ kind: 'word', text: 'CACA' });
