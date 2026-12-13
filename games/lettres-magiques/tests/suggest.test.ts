@@ -20,7 +20,14 @@ describe('suggestTiles', () => {
 
   it('offers the letter that leads to a real word', () => {
     for (let seed = 0; seed < 50; seed++) {
-      expect(suggestTiles(['L', 'U'], { count: 8, rng: seededRng(seed) })).toContain('N');
+      expect(suggestTiles(['L', 'U'], { count: 8, rng: seededRng(seed), words: ['LUNE'] })).toContain('N');
+    }
+  });
+
+  it('always offers a way forward when real words continue the letters', () => {
+    for (let seed = 0; seed < 50; seed++) {
+      const tiles = suggestTiles(['L', 'U'], { count: 8, rng: seededRng(seed) });
+      expect(tiles.some((letter) => continuations(['L', 'U']).includes(letter))).toBe(true);
     }
   });
 });
