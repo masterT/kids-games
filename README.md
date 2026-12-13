@@ -30,8 +30,6 @@ npm run verify    # structure, lint, types, tests, build, test de fumée
 
 ## Skills pour les agents
 
-- **Phaser 4** : déjà là, dans `node_modules/phaser/skills/` (voir AGENTS.md).
-- **pstack** (Lauren Tan) :
-  - Cursor : `/add-plugin pstack` puis `/setup-pstack`
-  - Claude Code : `/plugin marketplace add cursor/plugins` puis `/plugin install pstack@cursor-plugins`
-- Skill du repo : `.claude/skills/new-game`.
+- **Phaser 4** : déjà inclus, dans `node_modules/phaser/skills/` (voir AGENTS.md).
+- **Skill du repo** : `.claude/skills/new-game`.
+- Les principes de travail d'`AGENTS.md` s'inspirent de pstack (Lauren Tan, MIT).

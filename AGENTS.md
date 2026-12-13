@@ -60,6 +60,32 @@ e2e/smoke.spec.ts        # démarre chaque jeu construit, échoue sur toute erre
 - Ne touche pas aux autres jeux que celui demandé.
 - Pas de refactor non demandé, pas de code mort, pas de commentaires qui répètent le code.
 
+## Principes de travail
+
+Inspirés de pstack (Lauren Tan, licence MIT), adaptés à ce repo.
+
+- **Prouve que ça marche sur le vrai artefact.** « Ça compile » ne compte pas. Lance `npm run verify`,
+  regarde la capture `test-results/<slug>.png`, joue la boucle. Si un contrôle échoue, soupçonne d'abord
+  la façon de l'observer.
+- **Unités vérifiables.** Une petite étape → `npm run verify` vert → l'étape suivante. Jamais deux
+  changements non vérifiés empilés.
+- **Le plus petit diff qui règle le problème.** Retire avant d'ajouter. Pas d'abstraction pour un seul
+  usage, pas de garde « au cas où ».
+- **Logique pure, coquille mince.** Les règles du jeu vivent dans `src/logic/` (fonctions pures testées) ;
+  les scènes ne font qu'afficher et appeler.
+- **L'expérience d'abord.** Moins de choses, mieux faites. Tout ce qui ne sert pas la boucle principale
+  du jeu sort.
+- **Encode les leçons dans la structure.** Si on corrige l'agent deux fois pour la même chose, ajoute
+  une règle de lint, un test ou un script, pas un paragraphe de plus ici.
+- **Bug : reproduis d'abord.** Un test qui échoue avant le correctif.
+
+### Prototype ou jeu
+
+Un jeu au statut `idée` ou `prototype` sert à **décider** quelque chose (« est-ce qu'elle aime ça ? »).
+Là, la vitesse prime : essaie plusieurs variantes, jette ce qui ne marche pas. Les règles produit et
+`npm run verify` restent obligatoires ; la finition, non.
+Dès qu'on garde l'idée (statut `joué avec elle`), on revient à la rigueur complète.
+
 ## Workflow
 
 - Nouveau jeu : `npm run new -- <slug> "<Titre>"`, puis remplir `GAME.md` **avant** de coder.
