@@ -1,0 +1,7 @@
+{
+  "name": "@kids/kit",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "peerDependencies": { "phaser": "^4.3.0" }
+}

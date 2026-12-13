@@ -1,0 +1,31 @@
+import Phaser from 'phaser';
+import { addButton, DESIGN } from '@kids/kit';
+import { STYLE } from '../style';
+import { SCENES } from './keys';
+
+export class TitleScene extends Phaser.Scene {
+  constructor() {
+    super(SCENES.title);
+  }
+
+  create(): void {
+    const cx = DESIGN.width / 2;
+    this.add
+      .text(cx, 420, '__TITLE__', {
+        fontFamily: STYLE.fontFamily,
+        fontSize: '72px',
+        color: STYLE.text,
+        fontStyle: 'bold',
+        align: 'center',
+        wordWrap: { width: DESIGN.width - 120 },
+      })
+      .setOrigin(0.5);
+    addButton(this, cx, 960, 'Jouer', () => this.scene.start(SCENES.play), {
+      width: 480,
+      height: 160,
+      fontSize: 64,
+      variant: 'primary',
+      palette: STYLE,
+    });
+  }
+}
