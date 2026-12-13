@@ -14,9 +14,19 @@ for (const game of listGames()) {
   }
   const mapFile = join(game.dir, 'src', 'logic', 'pictures.json');
   if (existsSync(mapFile)) {
-    for (const [word, code] of Object.entries(JSON.parse(readFileSync(mapFile, 'utf8')))) {
-      if (!existsSync(join(game.dir, 'public', 'pictures', `${code}.svg`))) {
-        console.error(`games/${game.slug}: picture for ${word} missing, run npm run pictures`);
+    const pictures = JSON.parse(readFileSync(mapFile, 'utf8'));
+    // ARASAAC (CC BY-NC-SA) must be credited on screen and in its own folder (docs/child-safety.md).
+    if (Object.values(pictures).some((c) => c.startsWith('arasaac/'))) {
+      const i18n = readFileSync(join(game.dir, 'src', 'i18n.ts'), 'utf8');
+      if (!i18n.includes('ARASAAC') || !existsSync(join(game.dir, 'public', 'pictures', 'arasaac', 'CREDITS.md'))) {
+        console.error(`games/${game.slug}: uses ARASAAC pictures but the credits line or arasaac/CREDITS.md is missing`);
+        failed = true;
+      }
+    }
+    for (const [word, code] of Object.entries(pictures)) {
+      const file = code.startsWith('arasaac/') ? `${code}.png` : `${code}.svg`;
+      if (!existsSync(join(game.dir, 'public', 'pictures', file))) {
+        console.error(`games/${game.slug}: picture for ${word} missing (${file}), run npm run pictures or npm run arasaac`);
         failed = true;
       }
     }

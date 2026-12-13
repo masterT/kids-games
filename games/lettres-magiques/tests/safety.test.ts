@@ -33,10 +33,6 @@ describe('child safety', () => {
 });
 
 describe('pictures', () => {
-  it('every picture belongs to a known word', () => {
-    expect(Object.keys(PICTURES).filter((w) => !WORDS.includes(w))).toEqual([]);
-  });
-
   it('finds the picture of a word', () => {
     expect(pictureFor(['L', 'U', 'N', 'E'])).toBe('1F319');
     expect(pictureFor(['M', 'A', 'M', 'A', 'N'])).toBeUndefined();

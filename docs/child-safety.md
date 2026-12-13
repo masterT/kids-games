@@ -16,6 +16,14 @@ Code: `packages/lexicon-fr` (`isBlocked`, `categoryOf`). Agent rules: `AGENTS.md
 "Neutral" means: no reward, no scolding, no special sound or animation. She can always type any letters.
 The game never moralizes; talking about words is the parents' job.
 
+## Pictures
+
+| Source | License | Rules |
+|---|---|---|
+| OpenMoji | CC BY-SA 4.0 | Default. `npm run pictures`. Candidates via `npm run picture-candidates`, reviewed by a parent. |
+| Our own drawings (`art/`) | CC0 | Generic only: no brand logo, character or product look. |
+| ARASAAC | CC BY-NC-SA 4.0 | **Non-commercial only.** Own folder `public/pictures/arasaac/` with its `CREDITS.md`, codes `arasaac/<id>`, credit line on the title screen (`npm run check` enforces both). Pictograms flagged sex or violence are never offered. A parent reviews every picture (`npm run arasaac -- review`). Remove the folder and its codes before any commercial use. |
+
 ## Why
 
 - **Real names for body parts.** Naître et grandir (Québec): teach the right words ("pénis", "vulve",

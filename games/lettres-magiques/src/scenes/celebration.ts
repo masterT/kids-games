@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { DESIGN, toColor } from '@kids/kit';
 import { t } from '../i18n';
+import { pictureFile } from '../logic/pictures';
 import { STYLE } from '../style';
 
 const PICTURE_SIZE = 440;
@@ -16,7 +17,9 @@ function withPicture(scene: Phaser.Scene, code: string, onReady: (key: string) =
     onReady(key);
     return;
   }
-  scene.load.svg(key, `pictures/${code}.svg`, { width: PICTURE_SIZE, height: PICTURE_SIZE });
+  const file = `pictures/${pictureFile(code)}`;
+  if (file.endsWith('.png')) scene.load.image(key, file);
+  else scene.load.svg(key, file, { width: PICTURE_SIZE, height: PICTURE_SIZE });
   scene.load.once(Phaser.Loader.Events.COMPLETE, () => {
     if (scene.textures.exists(key)) onReady(key);
   });
@@ -45,8 +48,10 @@ export function showCelebration(scene: Phaser.Scene, word: string, pictureCode: 
   if (pictureCode === undefined) return;
   withPicture(scene, pictureCode, (key) => {
     if (!open) return;
-    const picture = scene.add.image(cx, 580, key).setScale(0.6);
+    const picture = scene.add.image(cx, 580, key);
+    const scale = PICTURE_SIZE / Math.max(picture.width, picture.height);
+    picture.setScale(scale * 0.6);
     layer.add(picture);
-    scene.tweens.add({ targets: picture, scale: 1, duration: 400, ease: 'Back.easeOut' });
+    scene.tweens.add({ targets: picture, scale, duration: 400, ease: 'Back.easeOut' });
   });
 }

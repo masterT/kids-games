@@ -42,7 +42,8 @@ behavior without the human's explicit approval.
   one anyway, it is **spelled letter by letter**, not read as a word. No scolding, no special reaction.
 - Free typing stays free: we never stop her from typing letters.
 - Every game that uses words has a test asserting its word list and pictures contain no blocked word.
-- **Pictures** come only from OpenMoji (CC BY-SA 4.0) or our own drawings in `games/<slug>/art/<name>.svg`
+- **Pictures** come only from OpenMoji (CC BY-SA 4.0), ARASAAC (CC BY-NC-SA, rules in `docs/child-safety.md`)
+  or our own drawings in `games/<slug>/art/<name>.svg`
   (OpenMoji style: 72×72 viewBox, black 2px outline). Map words to codes or art names in
   `src/logic/pictures.json`, run `npm run pictures` to vendor them into `public/pictures/`, and show the
   credit line (`credits` i18n key) on the title screen. No other image source without asking.
@@ -84,7 +85,7 @@ games/<slug>/
   src/scenes/            # one Phaser scene per file; keys in scenes/keys.ts
   src/logic/             # PURE logic (no Phaser, no DOM, no Math.random)
   tests/                 # Vitest tests for src/logic/
-scripts/                 # new-game, dev, check-games, build-site, serve-dist, pictures
+scripts/                 # new-game, dev, check-games, build-site, serve-dist, pictures, picture-candidates, arasaac
 e2e/smoke.spec.ts        # boots every built game, fails on any console error
 ```
 

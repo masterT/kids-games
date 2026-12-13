@@ -23,6 +23,16 @@ npm run new -- my-great-idea "Ma super idée"
 npm run verify    # structure, lint, types, tests, build, smoke test
 ```
 
+## More pictures
+
+```bash
+npm run picture-candidates -- lettres-magiques   # OpenMoji words to review (CSV)
+npm run arasaac -- review lettres-magiques       # ARASAAC pictograms: opens a review page (needs internet)
+npm run arasaac -- import lettres-magiques ~/Downloads/arasaac-kept.json
+```
+
+ARASAAC is non-commercial (CC BY-NC-SA): see `docs/child-safety.md`.
+
 ## Deploy (GitHub Pages)
 
 Every push to `main` runs `verify` and deploys to `https://mastert.github.io/kids-games/`.

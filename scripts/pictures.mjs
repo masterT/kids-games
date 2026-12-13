@@ -19,7 +19,8 @@ let failed = false;
 for (const game of listGames()) {
   const mapFile = join(game.dir, 'src', 'logic', 'pictures.json');
   if (!existsSync(mapFile)) continue;
-  const codes = new Set(Object.values(JSON.parse(readFileSync(mapFile, 'utf8'))));
+  // ARASAAC pictograms (arasaac/<id>) are managed by scripts/arasaac.mjs, in their own folder.
+  const codes = new Set(Object.values(JSON.parse(readFileSync(mapFile, 'utf8'))).filter((c) => !c.startsWith('arasaac/')));
   const outDir = join(game.dir, 'public', 'pictures');
   mkdirSync(outDir, { recursive: true });
   for (const file of readdirSync(outDir)) {

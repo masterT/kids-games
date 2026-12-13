@@ -17,6 +17,7 @@
     "smoke": "playwright test",
     "pictures": "node scripts/pictures.mjs",
     "picture-candidates": "node scripts/picture-candidates.mjs",
+    "arasaac": "node scripts/arasaac.mjs",
     "verify": "npm run check && npm run lint && npm run typecheck && npm test && npm run build && npm run smoke"
   },
   "devDependencies": {
