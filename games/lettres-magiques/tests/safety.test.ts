@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isBlocked } from '@kids/lexicon-fr';
 import PICTURES from '../src/logic/pictures.json';
-import { allPictureCodes, pictureFor } from '../src/logic/pictures';
+import { pictureFor } from '../src/logic/pictures';
 import { readAloud } from '../src/logic/speech';
 import { continuations, isWord, WORDS } from '../src/logic/words';
 
@@ -40,6 +40,6 @@ describe('pictures', () => {
   it('finds the picture of a word', () => {
     expect(pictureFor(['L', 'U', 'N', 'E'])).toBe('1F319');
     expect(pictureFor(['M', 'A', 'M', 'A', 'N'])).toBeUndefined();
-    expect(allPictureCodes()).toContain('1F4A9');
+    expect(pictureFor(['C', 'A', 'C', 'A'])).toBe('1F4A9');
   });
 });

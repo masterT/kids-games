@@ -2,11 +2,11 @@ import Phaser from 'phaser';
 import { addButton, createSpeech, DESIGN, type Speech } from '@kids/kit';
 import { i18n, t } from '../i18n';
 import { STYLE } from '../style';
-import { allPictureCodes, pictureFor } from '../logic/pictures';
+import { pictureFor } from '../logic/pictures';
 import { readAloud } from '../logic/speech';
 import { suggestTiles } from '../logic/suggest';
 import { isWord } from '../logic/words';
-import { PICTURE_SIZE, pictureKey, showCelebration } from './celebration';
+import { showCelebration } from './celebration';
 import { SCENES } from './keys';
 
 const TILE = 150;
@@ -21,12 +21,6 @@ export class PlayScene extends Phaser.Scene {
 
   constructor() {
     super(SCENES.play);
-  }
-
-  preload(): void {
-    for (const code of allPictureCodes()) {
-      this.load.svg(pictureKey(code), `pictures/${code}.svg`, { width: PICTURE_SIZE, height: PICTURE_SIZE });
-    }
   }
 
   create(): void {

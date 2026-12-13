@@ -8,7 +8,3 @@ export function pictureFor(letters: readonly string[]): string | undefined {
   const word = letters.join('');
   return isBlocked(word) ? undefined : byWord[word];
 }
-
-export function allPictureCodes(): string[] {
-  return [...new Set(Object.values(byWord))];
-}
