@@ -1,4 +1,5 @@
-// Copies the OpenMoji SVGs listed in games/<slug>/src/logic/pictures.json into games/<slug>/public/pictures/.
+// Copies the pictures listed in games/<slug>/src/logic/pictures.json into games/<slug>/public/pictures/.
+// A code is either an OpenMoji code (e.g. 1F319) or the name of our own drawing in games/<slug>/art/<name>.svg.
 // Pictures are vendored (committed) so the game stays offline and the build needs no network.
 // Usage: npm run pictures
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +11,8 @@ const CREDITS = `# Picture credits
 
 All emojis designed by OpenMoji (https://openmoji.org/) – the open-source emoji and icon project.
 License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+Files that are not OpenMoji codes are original drawings made for this project (CC0).
 `;
 
 let failed = false;
@@ -23,9 +26,10 @@ for (const game of listGames()) {
     if (file.endsWith('.svg') && !codes.has(file.slice(0, -4))) rmSync(join(outDir, file));
   }
   for (const code of codes) {
-    const src = join(SOURCE, `${code}.svg`);
+    const ownArt = join(game.dir, 'art', `${code}.svg`);
+    const src = existsSync(ownArt) ? ownArt : join(SOURCE, `${code}.svg`);
     if (!existsSync(src)) {
-      console.error(`games/${game.slug}: no OpenMoji picture ${code}`);
+      console.error(`games/${game.slug}: no picture ${code} (OpenMoji or art/)`);
       failed = true;
       continue;
     }

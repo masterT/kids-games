@@ -42,9 +42,12 @@ behavior without the human's explicit approval.
   one anyway, it is **spelled letter by letter**, not read as a word. No scolding, no special reaction.
 - Free typing stays free: we never stop her from typing letters.
 - Every game that uses words has a test asserting its word list and pictures contain no blocked word.
-- **Pictures** come only from OpenMoji (CC BY-SA 4.0): map words to codes in
-  `src/logic/pictures.json`, run `npm run pictures` to vendor the SVGs into `public/pictures/`, and show
-  the credit line (`credits` i18n key) on the title screen. No other image source without asking.
+- **Pictures** come only from OpenMoji (CC BY-SA 4.0) or our own drawings in `games/<slug>/art/<name>.svg`
+  (OpenMoji style: 72×72 viewBox, black 2px outline). Map words to codes or art names in
+  `src/logic/pictures.json`, run `npm run pictures` to vendor them into `public/pictures/`, and show the
+  credit line (`credits` i18n key) on the title screen. No other image source without asking.
+- **Brands and characters** (LEGO, Barbie, Pat'Patrouille…): the word can be recognized, but never draw or
+  copy a logo, a character or a product's look. Use a generic picture (a toy brick, a dress).
 - **Never** generate, download or invent pictures, sounds or words at runtime. Content drafted by an LLM
   at dev time (e.g. definitions) is reviewed by a parent before it is committed.
 - **No real children's names or personal data in the repo or the site.** It is public.
