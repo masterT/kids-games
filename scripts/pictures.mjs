@@ -20,7 +20,12 @@ for (const game of listGames()) {
   const mapFile = join(game.dir, 'src', 'logic', 'pictures.json');
   if (!existsSync(mapFile)) continue;
   // ARASAAC pictograms (arasaac/<id>) are managed by scripts/arasaac.mjs, in their own folder.
-  const codes = new Set(Object.values(JSON.parse(readFileSync(mapFile, 'utf8'))).filter((c) => !c.startsWith('arasaac/')));
+  // Decor pictures (src/decor.json: theme decorations such as a gift or Santa) are vendored the same way.
+  const decorFile = join(game.dir, 'src', 'decor.json');
+  const decor = existsSync(decorFile) ? Object.values(JSON.parse(readFileSync(decorFile, 'utf8'))) : [];
+  const codes = new Set(
+    [...Object.values(JSON.parse(readFileSync(mapFile, 'utf8'))), ...decor].filter((c) => !c.startsWith('arasaac/')),
+  );
   const outDir = join(game.dir, 'public', 'pictures');
   mkdirSync(outDir, { recursive: true });
   for (const file of readdirSync(outDir)) {

@@ -8,6 +8,7 @@ import { suggestTiles } from '../logic/suggest';
 import { isWord } from '../logic/words';
 import { showCelebration } from './celebration';
 import { SCENES } from './keys';
+import { addSnow } from './snow';
 
 const TILE = 150;
 const TILE_GAP = 20;
@@ -24,6 +25,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create(): void {
+    addSnow(this);
     this.speech = createSpeech({ lang: i18n.speechLang });
     this.letters = [];
     const cx = DESIGN.width / 2;
@@ -63,7 +65,7 @@ export class PlayScene extends Phaser.Scene {
     const letters = [...this.letters, letter];
     this.setLetters(letters);
     if (isWord(letters)) {
-      this.speech.sayText(letters.join(''));
+      this.speech.sayText(t('hoHoHo', { word: letters.join('').toLowerCase() }));
       showCelebration(this, letters.join(''), pictureFor(letters));
     } else {
       this.speech.sayLetter(letter);

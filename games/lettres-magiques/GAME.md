@@ -21,4 +21,5 @@ She writes any letters she wants, the game reads them back, and celebrates when 
 
 ## What we learned playing
 
-- (date) …
+- 2026-12-20: she chose a Christmas theme: red and green, falling snow, a gift that opens and Santa
+  when she finds a real word.

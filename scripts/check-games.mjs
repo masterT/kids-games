@@ -23,7 +23,9 @@ for (const game of listGames()) {
         failed = true;
       }
     }
-    for (const [word, code] of Object.entries(pictures)) {
+    const decorFile = join(game.dir, 'src', 'decor.json');
+    const decor = existsSync(decorFile) ? JSON.parse(readFileSync(decorFile, 'utf8')) : {};
+    for (const [word, code] of [...Object.entries(pictures), ...Object.entries(decor)]) {
       const file = code.startsWith('arasaac/') ? `${code}.png` : `${code}.svg`;
       if (!existsSync(join(game.dir, 'public', 'pictures', file))) {
         console.error(`games/${game.slug}: picture for ${word} missing (${file}), run npm run pictures or npm run arasaac`);

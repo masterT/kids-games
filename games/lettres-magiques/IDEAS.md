@@ -39,3 +39,8 @@ Body parts with real names and toilet words are recognized like any other word.
 ## More pictures
 Status: idea
 Noto Emoji (Apache 2.0) is an alternative or complement to OpenMoji. Browse candidates on Icônes / Iconify.
+
+## Seasonal themes
+Status: idea
+The Christmas theme (2026-12-20) is seasonal. After the holidays, ask her what comes next (winter, her birthday,
+spring…). If themes keep changing, make them switchable (`style.ts` + `decor.json` per theme) instead of rewriting.

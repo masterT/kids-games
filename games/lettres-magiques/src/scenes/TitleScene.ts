@@ -3,6 +3,7 @@ import { addButton, DESIGN } from '@kids/kit';
 import { t } from '../i18n';
 import { STYLE } from '../style';
 import { SCENES } from './keys';
+import { addSnow } from './snow';
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -10,6 +11,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
+    addSnow(this);
     const cx = DESIGN.width / 2;
     this.add
       .text(cx, 420, t('title'), {

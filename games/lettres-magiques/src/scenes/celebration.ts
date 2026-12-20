@@ -1,10 +1,12 @@
 import Phaser from 'phaser';
 import { DESIGN, toColor } from '@kids/kit';
+import DECOR from '../decor.json';
 import { t } from '../i18n';
 import { pictureFile } from '../logic/pictures';
 import { STYLE } from '../style';
 
 const PICTURE_SIZE = 440;
+const SANTA_SIZE = 200;
 
 function pictureKey(code: string): string {
   return `picture-${code}`;
@@ -26,7 +28,16 @@ function withPicture(scene: Phaser.Scene, code: string, onReady: (key: string) =
   scene.load.start();
 }
 
-/** Full-screen "real word" moment. Any tap closes it. */
+/** An image scaled to `size` pixels; returns its full scale. */
+function addPicture(scene: Phaser.Scene, key: string, x: number, y: number, size: number): [Phaser.GameObjects.Image, number] {
+  const image = scene.add.image(x, y, key);
+  return [image, size / Math.max(image.width, image.height)];
+}
+
+/**
+ * Full-screen "real word" moment, Christmas edition: a gift pops in and opens to reveal the word's picture,
+ * and Santa slides in. Any tap closes it.
+ */
 export function showCelebration(scene: Phaser.Scene, word: string, pictureCode: string | undefined): void {
   const cx = DESIGN.width / 2;
   const font = { fontFamily: STYLE.fontFamily, color: STYLE.text, fontStyle: 'bold' };
@@ -45,13 +56,43 @@ export function showCelebration(scene: Phaser.Scene, word: string, pictureCode: 
     open = false;
     layer.destroy();
   });
-  if (pictureCode === undefined) return;
-  withPicture(scene, pictureCode, (key) => {
+
+  const reveal = (): void =>
+    withPicture(scene, pictureCode ?? DECOR.star, (key) => {
+      if (!open) return;
+      const [picture, scale] = addPicture(scene, key, cx, 580, PICTURE_SIZE);
+      picture.setScale(scale * 0.6);
+      layer.add(picture);
+      scene.tweens.add({ targets: picture, scale, duration: 400, ease: 'Back.easeOut' });
+    });
+
+  withPicture(scene, DECOR.gift, (key) => {
     if (!open) return;
-    const picture = scene.add.image(cx, 580, key);
-    const scale = PICTURE_SIZE / Math.max(picture.width, picture.height);
-    picture.setScale(scale * 0.6);
-    layer.add(picture);
-    scene.tweens.add({ targets: picture, scale, duration: 400, ease: 'Back.easeOut' });
+    const [gift, scale] = addPicture(scene, key, cx, 580, PICTURE_SIZE * 0.7);
+    gift.setScale(0);
+    layer.add(gift);
+    scene.tweens.add({
+      targets: gift,
+      scale,
+      duration: 300,
+      ease: 'Back.easeOut',
+      onComplete: () =>
+        scene.tweens.add({
+          targets: gift,
+          scale: scale * 1.5,
+          alpha: 0,
+          delay: 250,
+          duration: 250,
+          onComplete: reveal,
+        }),
+    });
+  });
+
+  withPicture(scene, DECOR.santa, (key) => {
+    if (!open) return;
+    const [santa, scale] = addPicture(scene, key, 130, DESIGN.height + SANTA_SIZE, SANTA_SIZE);
+    santa.setScale(scale);
+    layer.add(santa);
+    scene.tweens.add({ targets: santa, y: DESIGN.height - 110, duration: 500, ease: 'Back.easeOut' });
   });
 }

@@ -7,6 +7,7 @@ const fr = {
   erase: 'Effacer',
   moreLetters: 'Autres lettres',
   realWord: 'Un vrai mot!',
+  hoHoHo: 'Ho ho ho! {word}!',
   pickALetter: 'Choisis une lettre',
   credits: 'Images : OpenMoji (CC BY-SA 4.0)',
 };
@@ -18,6 +19,7 @@ const en: Record<keyof typeof fr, string> = {
   erase: 'Erase',
   moreLetters: 'More letters',
   realWord: 'A real word!',
+  hoHoHo: 'Ho ho ho! {word}!',
   pickALetter: 'Pick a letter',
   credits: 'Pictures: OpenMoji (CC BY-SA 4.0)',
 };
