@@ -1,0 +1,9 @@
+<svg id="heart" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <g id="color">
+    <path d="M36 24 C30 12 10 14 12 30 C14 44 36 58 36 58 C36 58 58 44 60 30 C62 14 42 12 36 24 Z" fill="#F0607E"/>
+    <ellipse cx="24" cy="26" rx="5" ry="3" fill="#F7A3B5" transform="rotate(-30 24 26)"/>
+  </g>
+  <g id="line" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M36 24 C30 12 10 14 12 30 C14 44 36 58 36 58 C36 58 58 44 60 30 C62 14 42 12 36 24 Z"/>
+  </g>
+</svg>

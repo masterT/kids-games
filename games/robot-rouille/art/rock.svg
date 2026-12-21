@@ -1,0 +1,12 @@
+<svg id="rock" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <g id="color">
+    <path d="M10 58 Q8 38 22 28 Q30 16 44 20 Q60 24 63 42 Q66 56 58 60 Z" fill="#A3A3A8"/>
+    <path d="M22 30 Q30 20 42 23 Q34 26 28 34 Z" fill="#C9C9CF"/>
+    <path d="M44 48 Q54 44 60 50 L58 60 L40 60 Z" fill="#86868C"/>
+    <ellipse cx="36" cy="61" rx="29" ry="3" fill="#6E8F55"/>
+  </g>
+  <g id="line" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M10 58 Q8 38 22 28 Q30 16 44 20 Q60 24 63 42 Q66 56 58 60 Z"/>
+    <path d="M36 40 Q40 44 46 42"/>
+  </g>
+</svg>

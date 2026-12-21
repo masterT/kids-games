@@ -1,0 +1,9 @@
+<svg id="arrow" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <g id="color">
+    <path d="M36 8 L62 36 L46 36 L46 64 L26 64 L26 36 L10 36 Z" fill="#E8803C"/>
+    <path d="M36 12 L56 34 L44 34 L36 20 Z" fill="#F4A867"/>
+  </g>
+  <g id="line" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M36 8 L62 36 L46 36 L46 64 L26 64 L26 36 L10 36 Z"/>
+  </g>
+</svg>

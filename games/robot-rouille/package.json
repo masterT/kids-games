@@ -1,0 +1,8 @@
+{
+  "name": "@kids/robot-rouille",
+  "private": true,
+  "type": "module",
+  "kids": { "title": "Le petit robot rouillé", "status": "prototype" },
+  "scripts": { "dev": "vite --host", "build": "vite build" },
+  "dependencies": { "@kids/kit": "*", "phaser": "4.3.0" }
+}

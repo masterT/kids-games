@@ -1,0 +1,5 @@
+<svg id="undo" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <g id="line" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M30 14 L8 32 L30 50 L30 40 Q50 38 60 56 Q60 26 30 24 Z" fill="#7FB3E0"/>
+  </g>
+</svg>

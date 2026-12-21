@@ -23,7 +23,7 @@ Status: idea
 "Cueille 7 pommes!" She taps apples while the voice counts with her (numbers up to 10).
 
 ## Le robot
-Status: next
+Status: in-progress
 She programs a robot with arrows (↑ → ↓ ←) to fetch an apple on a small grid, then presses "Go" and watches it run.
 Planning, left/right, sequencing. Missing the apple is funny (the robot bumps, shrugs), never a failure.
 Levels: 1 arrow, then 3–4, then obstacles.

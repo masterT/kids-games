@@ -1,0 +1,8 @@
+<svg id="trash" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <g id="line" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M18 22 L22 64 L50 64 L54 22 Z" fill="#B9C2CC"/>
+    <rect x="12" y="15" width="48" height="7" rx="2" fill="#8E99A6"/>
+    <path d="M29 15 L29 10 L43 10 L43 15" fill="none"/>
+    <path d="M30 30 L31 56 M42 30 L41 56" fill="none"/>
+  </g>
+</svg>
