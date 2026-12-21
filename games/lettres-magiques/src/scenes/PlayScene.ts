@@ -7,6 +7,7 @@ import { readAloud } from '../logic/speech';
 import { suggestTiles } from '../logic/suggest';
 import { isWord } from '../logic/words';
 import { showCelebration } from './celebration';
+import { addIconButton, ICONS, preloadIcons } from './iconButton';
 import { SCENES } from './keys';
 import { addSnow } from './snow';
 
@@ -24,6 +25,10 @@ export class PlayScene extends Phaser.Scene {
     super(SCENES.play);
   }
 
+  preload(): void {
+    preloadIcons(this);
+  }
+
   create(): void {
     addSnow(this);
     this.speech = createSpeech({ lang: i18n.speechLang });
@@ -35,23 +40,15 @@ export class PlayScene extends Phaser.Scene {
       .text(cx, 280, '', { ...font, fontSize: '120px', align: 'center', wordWrap: { width: DESIGN.width - 80 } })
       .setOrigin(0.5);
 
-    addButton(this, 250, 520, t('listen'), () => this.readWord(), {
-      width: 380,
-      height: 150,
-      fontSize: 60,
-      variant: 'primary',
-      palette: STYLE,
-    });
-    addButton(this, 570, 520, t('erase'), () => this.setLetters(this.letters.slice(0, -1)), {
-      width: 220,
-      height: 150,
-      fontSize: 40,
-      palette: STYLE,
-    });
-    addButton(this, cx, 1190, t('moreLetters'), () => this.renderTiles(), {
-      width: 660,
+    const wide = { width: 660, height: 150, fontSize: 52, palette: STYLE };
+    const half = { width: 310, height: 150, fontSize: 34, palette: STYLE };
+    addIconButton(this, cx, 480, ICONS.listen, t('listen'), () => this.readWord(), { ...wide, variant: 'primary' });
+    addIconButton(this, 190, 660, ICONS.erase, t('erase'), () => this.setLetters(this.letters.slice(0, -1)), half);
+    addIconButton(this, 530, 660, ICONS.clearAll, t('clearAll'), () => this.setLetters([]), half);
+    addIconButton(this, cx, 1190, ICONS.moreLetters, t('moreLetters'), () => this.renderTiles(), {
+      ...wide,
+      height: 136,
       fontSize: 44,
-      palette: STYLE,
     });
 
     this.setLetters([]);
