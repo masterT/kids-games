@@ -1,0 +1,8 @@
+{
+  "name": "@kids/trace-la-lettre",
+  "private": true,
+  "type": "module",
+  "kids": { "title": "Trace la lettre", "status": "prototype" },
+  "scripts": { "dev": "vite --host", "build": "vite build" },
+  "dependencies": { "@kids/kit": "*", "phaser": "4.3.0" }
+}

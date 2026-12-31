@@ -15,7 +15,7 @@ A picture appears, the voice says "chat… ch…", she picks the first letter am
 Reuses `lettres-magiques` pictures.
 
 ## Trace la lettre
-Status: idea
+Status: in-progress
 She follows a letter's shape with her finger; stars appear behind it.
 
 ## La cueillette
