@@ -21,6 +21,10 @@ export function instructionLines(...texts: string[]): Line[] {
   return texts.map((text) => sentence('ui', text));
 }
 
+export function totalDuration(lines: readonly Line[]): number {
+  return lines.reduce((sum, { duration }) => sum + duration, 0);
+}
+
 /** Sounds the word out. Silent letters light up with nothing said. */
 export function helpLines(word: Word): Line[] {
   return word.segments.map(({ sound }, segment) => ({

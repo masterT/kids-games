@@ -9,7 +9,7 @@ import { WORDS } from '../src/logic/words';
 vi.hoisted(() => vi.stubGlobal('window', { location: { search: '' } }));
 vi.mock('@kids/kit', () => ({ createI18n: () => ({ t: () => '' }), resolveLocale: () => 'fr' }));
 
-const SPOKEN = ['readTheWord', 'helpHint', 'nextWord', 'lookAgain'] as const;
+const SPOKEN = ['readTheWord', 'starHint', 'helpHint', 'nextWord', 'lookAgain'] as const;
 
 /** Words that sound like one of ours. LIT is not in the list because "Lis" sounds the same. */
 const HOMOPHONES = [
@@ -33,9 +33,11 @@ describe.each([['fr', fr], ['en', en]] as const)('narration (%s)', (_locale, mes
 
   it('says the word once found', () => {
     for (const word of WORDS) {
-      const lines = foundLines(word, messages.bravo);
-      expect(lines.some((l) => reveals(l.text, word))).toBe(true);
-      expect(lines.every((l) => maySay(l, word, true))).toBe(true);
+      for (const text of [messages.bravo, messages.foundAfterMiss]) {
+        const lines = foundLines(word, text);
+        expect(lines.some((l) => reveals(l.text, word))).toBe(true);
+        expect(lines.every((l) => maySay(l, word, true))).toBe(true);
+      }
     }
   });
 });
