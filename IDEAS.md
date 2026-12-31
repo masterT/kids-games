@@ -29,7 +29,7 @@ Planning, left/right, sequencing. Missing the apple is funny (the robot bumps, s
 Levels: 1 arrow, then 3–4, then obstacles.
 
 ## Lis et trouve
-Status: idea
+Status: in-progress
 A real simple word is written (LUNE, CHAT, VÉLO) and not spoken; she picks the matching picture among 3.
 A help button sounds it out ("l… u… n… e") without ever saying the whole word. Liked by her parent.
 

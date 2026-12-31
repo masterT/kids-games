@@ -1,0 +1,18 @@
+{
+  "name": "@kids/lis-et-trouve",
+  "private": true,
+  "type": "module",
+  "kids": {
+    "title": "Lis et trouve",
+    "status": "prototype"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@kids/kit": "*",
+    "@kids/lexicon-fr": "*",
+    "phaser": "4.3.0"
+  }
+}
