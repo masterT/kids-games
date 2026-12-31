@@ -34,7 +34,7 @@ A real simple word is written (LUNE, CHAT, VÉLO) and not spoken; she picks the 
 A help button sounds it out ("l… u… n… e") without ever saying the whole word. Liked by her parent.
 
 ## Le mot caché
-Status: idea
+Status: in-progress
 A picture and its word with a gap (CH_T): she finds the missing letter. Then a missing vowel, then two letters.
 Reuses `lettres-magiques` pictures. Liked by her parent.
 

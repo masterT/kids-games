@@ -1,0 +1,8 @@
+{
+  "name": "@kids/mot-cache",
+  "private": true,
+  "type": "module",
+  "kids": { "title": "Le mot caché", "status": "prototype" },
+  "scripts": { "dev": "vite --host", "build": "vite build" },
+  "dependencies": { "@kids/kit": "*", "@kids/lexicon-fr": "*", "phaser": "4.3.0" }
+}
