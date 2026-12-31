@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { POOL } from '../src/logic/distractors';
-import { buildDeck, buildRound, canShareRound, CONFUSABLE, sameFirstLetter, similarity, type Round } from '../src/logic/rounds';
+import { buildDeck, buildRound, canShareRound, CONFUSABLE, restoreDeck, sameFirstLetter, similarity, type Round } from '../src/logic/rounds';
 import { WORDS, type Picture } from '../src/logic/words';
 
 /** Deterministic generator (Park-Miller). */
@@ -79,5 +79,10 @@ describe('rounds', () => {
     const deck = buildDeck(WORDS, rng);
     expect(new Set(deck).size).toBe(WORDS.length);
     expect(deck.map((w) => w.level)).toEqual(deck.map((w) => w.level).sort());
+  });
+
+  it('goes on with the words left from last time, skipping unknown ones', () => {
+    expect(restoreDeck(['LUNE', 'XYZ', 'MOTO'], WORDS).map((w) => w.text)).toEqual(['LUNE', 'MOTO']);
+    expect(restoreDeck([''], WORDS)).toEqual([]);
   });
 });

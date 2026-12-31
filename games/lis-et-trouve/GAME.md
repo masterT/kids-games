@@ -18,8 +18,9 @@ She reads a simple written word all by herself, then taps the matching picture a
 
 ## How it works
 
-- 42 words in `src/logic/words.ts`, with the sounds the voice says (reviewed by a parent). Easiest first:
+- 75 words in `src/logic/words.ts`, with the sounds the voice says (reviewed by a parent). Easiest first:
   every letter heard, then silent endings, then digraphs. New order in each level every time.
+  The words left are saved on the device, so no word comes back before all the others were read (except missed ones).
 - **The first letter is never enough** (a small challenge, asked for by the parent): at level 1 one distractor
   starts with the same letter, afterwards both do, chosen among the words closest to the target (CHAT / CHIEN / CHAISE).
   At level 1, the odd one out is never the answer, and the other two still have to be read.
@@ -41,3 +42,5 @@ She reads a simple written word all by herself, then taps the matching picture a
 
 - 2026-12-31: she tapped every picture instead of trying to read. Added stars for the first tap only,
   and a short rest after a wrong picture.
+- 2026-12-31: seeing the same pictures again got boring. More words and pictures, and the game now goes on
+  with the words she has not read yet instead of starting over.

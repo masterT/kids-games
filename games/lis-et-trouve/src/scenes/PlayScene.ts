@@ -4,14 +4,14 @@ import DECOR from '../decor.json';
 import { t } from '../i18n';
 import { POOL } from '../logic/distractors';
 import { foundLines, helpLines, instructionLines, otherPictureLines, totalDuration, type Line } from '../logic/narration';
-import { buildDeck, buildRound, type Round } from '../logic/rounds';
+import { buildDeck, buildRound, restoreDeck, type Round } from '../logic/rounds';
 import { completesTrophy, retryLater } from '../logic/score';
 import { WORDS, type Picture, type Word } from '../logic/words';
 import { STYLE } from '../style';
 import { SCENES } from './keys';
 import { createNarrator, type Narrator } from './narrator';
 import { addPictureCard, CARD, preloadPictures, wiggle } from './pictureCard';
-import { loadStars, saveStars } from './progress';
+import { loadDeck, loadStars, saveDeck, saveStars } from './progress';
 import { addScoreView, preloadScore, type ScoreView } from './scoreView';
 import { addWordView, type WordView } from './wordView';
 
@@ -46,7 +46,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.deck = [];
+    this.deck = restoreDeck(loadDeck(), WORDS);
     this.cards = [];
     this.wordView = undefined;
     this.stars = loadStars();
@@ -77,6 +77,7 @@ export class PlayScene extends Phaser.Scene {
     this.wordView?.container.destroy();
     this.cards.forEach((card) => card.destroy());
     if (this.deck.length === 0) this.deck = buildDeck(WORDS, Math.random);
+    saveDeck(this.deck.map((w) => w.text));
     const target = this.deck.shift();
     if (!target) return;
     this.round = buildRound(target, POOL, Math.random);
@@ -133,6 +134,7 @@ export class PlayScene extends Phaser.Scene {
     this.found = true;
     this.helpButton.setVisible(false);
     const lines = this.reward(card);
+    saveDeck(this.deck.map((w) => w.text));
     this.say(lines);
     this.tweens.killTweensOf(card);
     card.setAngle(0);

@@ -10,28 +10,44 @@ export interface Round {
 
 /** Pictures a child could call by the other word, or easily mix up: never shown together. */
 export const CONFUSABLE: readonly (readonly string[])[] = [
-  ['AUTO', 'BUS'],
+  ['AUTO', 'BUS', 'AMBULANCE', 'TRACTEUR'],
   ['BUS', 'MÉTRO', 'TRAIN'],
   ['MOTO', 'VÉLO'],
-  ['ROUE', 'AUTO', 'BUS', 'TRAIN', 'AVION'],
+  ['ROUE', 'AUTO', 'BUS', 'TRAIN', 'AVION', 'AMBULANCE', 'TRACTEUR'],
   ['ROUE', 'MOTO', 'VÉLO'],
-  ['POULE', 'COQ'],
+  ['POULE', 'COQ', 'DINDE', 'CANARD', 'OIE'],
   ['POMME', 'TOMATE', 'CERISE'],
+  ['LIME', 'CITRON', 'MELON', 'MANGUE'],
   ['LION', 'TIGRE', 'CHAT'],
   ['LOUP', 'CHIEN', 'RENARD'],
   ['KOALA', 'PANDA', 'OURS'],
-  ['LAMA', 'ÂNE', 'CHEVAL', 'LICORNE', 'MOUTON'],
-  ['DRAGON', 'DINOSAURE'],
-  ['POISSON', 'REQUIN', 'BALEINE'],
-  ['SAPIN', 'ARBRE'],
+  ['LAMA', 'ÂNE', 'CHEVAL', 'LICORNE', 'MOUTON', 'ZÈBRE', 'RENNE'],
+  ['DRAGON', 'DINOSAURE', 'CROCODILE', 'LÉZARD'],
+  ['POISSON', 'REQUIN', 'BALEINE', 'PHOQUE'],
+  ['CRABE', 'HOMARD'],
+  ['SOURIS', 'CASTOR', 'HÉRISSON'],
+  ['ABEILLE', 'ARAIGNÉE', 'MOUSTIQUE'],
+  ['SAPIN', 'ARBRE', 'PALMIER', 'FEUILLE'],
+  ['TULIPE', 'TOURNESOL', 'FEUILLE'],
   ['NID', 'OEUF'],
-  ['DENT', 'BOUCHE'],
-  ['MAISON', 'CHÂTEAU'],
+  ['DENT', 'BOUCHE', 'LANGUE'],
+  ['PIED', 'JAMBE'],
+  ['MAIN', 'MITAINE'],
+  ['MAISON', 'CHÂTEAU', 'ÉCOLE', 'USINE'],
+  ['BALLE', 'BALLON'],
+  ['BOL', 'RIZ', 'SOUPE'],
+  ['GÂTEAU', 'TARTE', 'BISCUIT'],
+  ['STYLO', 'CRAYON', 'PINCEAU'],
+  ['GUITARE', 'VIOLON', 'HARPE'],
+  ['ROBE', 'KIMONO', 'MANTEAU'],
+  ['DOUCHE', 'BAIGNOIRE'],
+  ['MONTRE', 'RÉVEIL'],
+  ['SAC', 'PANIER'],
 ];
 
 const LEVELS: readonly Level[] = [1, 2, 3];
 /** How many of the closest words the harder rounds choose from. */
-const CLOSEST = 5;
+const CLOSEST = 8;
 
 export function canShareRound(a: Picture, b: Picture): boolean {
   return a.text !== b.text && !CONFUSABLE.some((group) => group.includes(a.text) && group.includes(b.text));
@@ -62,6 +78,11 @@ export function similarity(a: Picture, b: Picture): number {
 /** Every word once, easiest level first, in a new order each time. */
 export function buildDeck(words: readonly Word[], rng: Rng): Word[] {
   return LEVELS.flatMap((level) => shuffle(words.filter((w) => w.level === level), rng));
+}
+
+/** The words left from last time, in order. Empty when there is nothing usable. */
+export function restoreDeck(texts: readonly string[], words: readonly Word[]): Word[] {
+  return texts.flatMap((text) => words.find((w) => w.text === text) ?? []);
 }
 
 /**

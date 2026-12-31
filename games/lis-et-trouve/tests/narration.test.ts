@@ -15,6 +15,7 @@ const SPOKEN = ['readTheWord', 'starHint', 'helpHint', 'nextWord', 'lookAgain'] 
 const HOMOPHONES = [
   'des', 'vert', 'verts', 'vers', 'verre', 'dans', 'pin', 'peint', 'né', 'née', 'roux', 'os', 'eau', 'coque',
   'clef', 'sacs', 'mains', 'pains', 'tante', 'fées', 'chats', 'nids', 'ni', 'lits', 'lit',
+  'bal', 'pèle', 'ri', 'rit', 'rie', 'fils', 'livres', 'limes',
 ];
 
 describe.each([['fr', fr], ['en', en]] as const)('narration (%s)', (_locale, messages) => {

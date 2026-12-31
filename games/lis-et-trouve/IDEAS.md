@@ -9,5 +9,5 @@ If isolated sounds ("me", "beu") are not clear enough, a parent records each sou
 - Needs about 25 short recordings. Test the synthetic voice with her first.
 
 ## Start at her level
-Status: idea
+Status: done 2026-12-31
 Every game starts with the easiest words. If they become too easy, remember on the device how far she got.
